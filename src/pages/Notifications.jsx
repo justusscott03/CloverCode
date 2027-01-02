@@ -89,12 +89,8 @@ export default function Notifications() {
   const closeNotifications = useCallback(() => {
     if (modMessageOpen) return;
     const background = location.state?.backgroundLocation;
-    navigate(
-      background
-        ? `${background.pathname}${background.search || ''}${background.hash || ''}`
-        : '/browse',
-      { replace: true },
-    );
+    if (background) navigate(-1);
+    else navigate('/browse', { replace: true });
   }, [location.state?.backgroundLocation, navigate, modMessageOpen]);
 
   useEffect(() => {

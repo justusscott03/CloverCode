@@ -8,12 +8,8 @@ export default function NotificationsLoading({ onClose }) {
     onClose ||
     (() => {
       const background = location.state?.backgroundLocation;
-      navigate(
-        background
-          ? `${background.pathname}${background.search || ''}`
-          : '/browse',
-        { replace: true },
-      );
+      if (background) navigate(-1);
+      else navigate('/browse', { replace: true });
     });
   return (
     <main className="notifications-page" aria-label="Notifications">
